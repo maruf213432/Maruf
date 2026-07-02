@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>মির্জা ট্রেডার্স</title>
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins','Hind Siliguri',sans-serif;
+background:#071120;
+color:white;
+overflow-x:hidden;
+}
+
+/* COLORS */
+
+:root{
+
+--primary:#8b5cf6;
+--secondary:#06b6d4;
+--accent:#f59e0b;
+--dark:#0f172a;
+--card:#131c31;
+
+}
+
+/* NAVBAR */
+
+nav{
+
+background:rgba(10,15,30,.80);
+backdrop-filter:blur(14px);
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+/* LOGO */
+
+.logo{
+
+font-size:70px;
+font-weight:900;
+line-height:1;
+
+background:linear-gradient(90deg,#f59e0b,#ec4899,#06b6d4);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 30px rgba(255,255,255,.15);
+
+}
+
+/* MENU */
+
+.nav-link{
+
+font-size:18px;
+font-weight:600;
+position:relative;
+transition:.3s;
+
+}
+
+.nav-link:hover{
+color:#06b6d4;
+}
+
+.nav-link::after{
+
+content:'';
+position:absolute;
+left:0;
+bottom:-8px;
+
+width:0%;
+height:3px;
+
+background:#f59e0b;
+border-radius:50px;
+
+transition:.4s;
+
+}
+
+.nav-link:hover::after{
+width:100%;
+}
+
+/* HERO */
+
+.hero{
+
+min-height:100vh;
+
+background:
+linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.75)),
+url('https://images.unsplash.com/photo-1506617420156-8e4536971650?q=80&w=1800');
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+align-items:center;
+
+}
+
+/* HERO TITLE */
+
+.hero-title{
+
+font-size:95px;
+font-weight:900;
+line-height:1.1;
+margin-bottom:25px;
+
+background:
+linear-gradient(90deg,#f59e0b,#ec4899,#06b6d4);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+}
+
+/* SUBTITLE */
+
+.hero-subtitle{
+
+font-size:30px;
+color:#e5e7eb;
+line-height:1.7;
+margin-bottom:40px;
+
+}
+
+/* BUTTON */
+
+.btn-main{
+
+padding:18px 38px;
+border-radius:18px;
+
+font-size:20px;
+font-weight:700;
+
+transition:.4s;
+
+display:inline-flex;
+align-items:center;
+gap:10px;
+
+}
+
+.btn-main:hover{
+
+transform:translateY(-6px) scale(1.05);
+
+}
+
+/* GLASS CARD */
+
+.card{
+
+background:rgba(255,255,255,.06);
+
+backdrop-filter:blur(12px);
+
+border:1px solid rgba(255,255,255,.08);
+
+border-radius:30px;
+
+overflow:hidden;
+
+transition:.4s;
+
+box-shadow:
+0 10px 35px rgba(0,0,0,.30);
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:
+0 20px 50px rgba(139,92,246,.25);
+
+}
+
+/* SECTION TITLE */
+
+.section-title{
+
+font-size:65px;
+font-weight:900;
+
+background:
+linear-gradient(90deg,#06b6d4,#f59e0b);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-align:center;
+margin-bottom:70px;
+
+}
+
+/* PRODUCT IMAGE */
+
+.product-img{
+
+height:300px;
+width:100%;
+object-fit:cover;
+
+}
+
+/* CATEGORY BOX */
+
+.category-box{
+
+padding:30px;
+border-radius:25px;
+font-size:24px;
+font-weight:700;
+
+transition:.4s;
+
+}
+
+.category-box:hover{
+
+transform:scale(1.05);
+
+}
+
+/* GALLERY */
+
+.gallery-img{
+
+height:320px;
+width:100%;
+object-fit:cover;
+
+border-radius:30px;
+
+transition:.4s;
+
+}
+
+.gallery-img:hover{
+
+transform:scale(1.05);
+
+}
+
+/* CONTACT */
+
+.contact-box{
+
+padding:60px;
+border-radius:35px;
+
+background:rgba(255,255,255,.06);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(12px);
+
+}
+
+/* FOOTER */
+
+footer{
+
+background:#030712;
+padding:35px;
+
+text-align:center;
+font-size:18px;
+color:#9ca3af;
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.logo{
+font-size:42px;
+}
+
+.hero-title{
+font-size:52px;
+}
+
+.hero-subtitle{
+font-size:21px;
+}
+
+.section-title{
+font-size:42px;
+}
+
+.nav-menu{
+display:none;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="fixed top-0 w-full z-50">
+
+<div class="max-w-7xl mx-auto px-5 py-5 flex justify-between items-center">
+
+<!-- LOGO -->
+
+<h1 class="logo">
+মির্জা ট্রেডার্স
+</h1>
+
+<!-- MENU -->
+
+<div class="nav-menu hidden md:flex gap-8">
+
+<a href="#home" class="nav-link">
+Home
+</a>
+
+<a href="#products" class="nav-link">
+Products
+</a>
+
+<a href="#categories" class="nav-link">
+Categories
+</a>
+
+<a href="#gallery" class="nav-link">
+Gallery
+</a>
+
+<a href="#contact" class="nav-link">
+Contact
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section id="home" class="hero">
+
+<div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+
+<!-- LEFT -->
+
+<div>
+
+<h2 class="hero-title">
+মির্জা ট্রেডার্স
+</h2>
+
+<p class="hero-subtitle">
+
+বিশ্বাসের সাথে সেরা মানের
+<span class="text-yellow-300 font-bold">
+চাউল
+</span>
+এবং
+<span class="text-cyan-300 font-bold">
+মাছের খাবার
+</span>
+
+</p>
+
+<div class="flex flex-wrap gap-5">
+
+<a href="tel:01874680135"
+class="btn-main bg-gradient-to-r from-cyan-500 to-blue-600">
+
+<i class="fa-solid fa-phone"></i>
+কল করুন
+
+</a>
+
+<a href="https://wa.me/8801874680135"
+class="btn-main bg-gradient-to-r from-green-500 to-emerald-600">
+
+<i class="fa-brands fa-whatsapp"></i>
+WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+<!-- RIGHT IMAGES -->
+
+<div class="grid grid-cols-2 gap-5">
+
+<img
+src="https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=1200"
+class="rounded-[30px] h-72 object-cover border-4 border-yellow-400 shadow-2xl">
+
+<img
+src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=1200"
+class="rounded-[30px] h-72 object-cover border-4 border-cyan-400 shadow-2xl mt-12">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section id="products" class="py-28">
+
+<div class="max-w-7xl mx-auto px-5">
+
+<h2 class="section-title">
+জনপ্রিয় পণ্য
+</h2>
+
+<div class="grid md:grid-cols-3 gap-10">
+
+<!-- PRODUCT -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1516684732162-798a0062be99?q=80&w=1200"
+class="product-img">
+
+<div class="p-8">
+
+<h3 class="text-3xl font-bold text-yellow-300 mb-3">
+মিনিকেট চাল
+</h3>
+
+<p class="mb-2 text-gray-300">
+Category: চাউল
+</p>
+
+<p class="mb-2 text-gray-300">
+Brand: Premium Rice
+</p>
+
+<p class="mb-5 text-green-400 font-bold text-lg">
+✔ Available
+</p>
+
+<button
+class="w-full py-4 rounded-2xl text-xl font-bold bg-gradient-to-r from-yellow-400 to-orange-500 text-black">
+
+Contact to Order
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PRODUCT -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=1200"
+class="product-img">
+
+<div class="p-8">
+
+<h3 class="text-3xl font-bold text-cyan-300 mb-3">
+Fish Feed Grower
+</h3>
+
+<p class="mb-2 text-gray-300">
+Category: মাছের খাবার
+</p>
+
+<p class="mb-2 text-gray-300">
+Brand: ACI Feed
+</p>
+
+<p class="mb-5 text-green-400 font-bold text-lg">
+✔ Available
+</p>
+
+<button
+class="w-full py-4 rounded-2xl text-xl font-bold bg-gradient-to-r from-cyan-500 to-blue-600">
+
+Contact to Order
+
+</button>
+
+</div>
+
+</div>
+
+<!-- PRODUCT -->
+
+<div class="card">
+
+<img
+src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?q=80&w=1200"
+class="product-img">
+
+<div class="p-8">
+
+<h3 class="text-3xl font-bold text-pink-300 mb-3">
+বাসমতি চাল
+</h3>
+
+<p class="mb-2 text-gray-300">
+Category: চাউল
+</p>
+
+<p class="mb-2 text-gray-300">
+Brand: Mirza Premium
+</p>
+
+<p class="mb-5 text-green-400 font-bold text-lg">
+✔ Available
+</p>
+
+<button
+class="w-full py-4 rounded-2xl text-xl font-bold bg-gradient-to-r from-pink-500 to-rose-600">
+
+Contact to Order
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section id="categories" class="py-28 bg-[#0d1b2a]">
+
+<div class="max-w-7xl mx-auto px-5">
+
+<h2 class="section-title">
+আমাদের ক্যাটাগরি
+</h2>
+
+<div class="grid md:grid-cols-2 gap-10">
+
+<!-- RICE -->
+
+<div class="card p-10">
+
+<h3 class="text-4xl font-bold text-yellow-400 mb-8">
+🌾 চাউল
+</h3>
+
+<div class="grid grid-cols-2 gap-5">
+
+<div class="category-box bg-yellow-400/20">
+মিনিকেট
+</div>
+
+<div class="category-box bg-yellow-400/20">
+নাজিরশাইল
+</div>
+
+<div class="category-box bg-yellow-400/20">
+আটাশ
+</div>
+
+<div class="category-box bg-yellow-400/20">
+বাসমতি
+</div>
+
+</div>
+
+</div>
+
+<!-- FISH FEED -->
+
+<div class="card p-10">
+
+<h3 class="text-4xl font-bold text-green-400 mb-8">
+🐟 মাছের খাবার
+</h3>
+
+<div class="grid grid-cols-2 gap-5">
+
+<div class="category-box bg-green-400/20">
+Nursery Feed
+</div>
+
+<div class="category-box bg-green-400/20">
+Starter Feed
+</div>
+
+<div class="category-box bg-green-400/20">
+Grower Feed
+</div>
+
+<div class="category-box bg-green-400/20">
+Finisher Feed
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery" class="py-28">
+
+<div class="max-w-7xl mx-auto px-5">
+
+<h2 class="section-title">
+Gallery
+</h2>
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<img
+src="https://images.unsplash.com/photo-1506617420156-8e4536971650?q=80&w=1200"
+class="gallery-img">
+
+<img
+src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?q=80&w=1200"
+class="gallery-img">
+
+<img
+src="https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=1200"
+class="gallery-img">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="py-28 bg-[#0d1b2a]">
+
+<div class="max-w-5xl mx-auto px-5">
+
+<div class="contact-box">
+
+<h2 class="section-title">
+যোগাযোগ করুন
+</h2>
+
+<div class="space-y-7 text-2xl">
+
+<p>
+📍 শিমলা বাজার, নন্দীগ্রাম, বগুড়া
+</p>
+
+<p>
+📞 ০১৮৭৪-৬৮০১৩৫
+</p>
+
+<p>
+🟢 WhatsApp: ০১৮৭৪-৬৮০১৩৫
+</p>
+
+<p>
+🕘 সকাল ৯টা – রাত ৯টা
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+© 2026 মির্জা ট্রেডার্স | All Rights Reserved
+
+</footer>
+
+</body>
+</html>
